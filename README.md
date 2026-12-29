@@ -4,6 +4,15 @@
 
 rust-ptt lets two people talk to each other over their home or office network. Your voice is encrypted, so only someone with your secret key can listen. It runs in a terminal window, and you type short commands to start and stop talking.
 
+## Why use rust-ptt?
+
+- **Private LAN voice:** Talk over a home, office, classroom, or lab network without sending voice through a hosted service.
+- **A small, focused tool:** Use a terminal-based push-to-talk workflow when you do not need a full conferencing application.
+- **Learning and experimentation:** Explore Rust, UDP networking, push-to-talk state, audio capture, Opus encoding, and encrypted transport in a compact project.
+- **Temporary or trusted-network communication:** Start two peers for a short conversation, then stop them when you are finished.
+
+Voice mode is encrypted with a shared pre-shared key. Text mode is intentionally a simple networking example and is **not encrypted**.
+
 ## What you need
 
 - **Two computers on the same network**, such as the same Wi-Fi. You can also [try it on one computer](#try-it-on-one-computer) first.
@@ -37,7 +46,13 @@ When it finishes, close the terminal and open a new one.
 
 ## Step 2: Get the program
 
-Put a copy of this project's folder on **both** computers. If you downloaded it as a ZIP file, unzip it first.
+Get a copy of the public repository on **both** computers:
+
+```sh
+git clone https://github.com/Kylefairbairn/rust-ptt.git
+```
+
+If you downloaded the repository as a ZIP file instead, unzip it first.
 
 In the terminal, go into that folder. Change `~/rust-ptt` to wherever you saved it:
 
@@ -69,15 +84,17 @@ Write down the first number it shows, for example `192.168.1.10`.
 
 ## Step 5: Copy the key to the second computer
 
-On the **first** computer, run this command. Replace `alex` with your username on the second computer and `192.168.1.20` with that computer's address.
+The repository is public, but the key must remain private. Copy only the key file; do not commit it or upload it to GitHub.
+
+On the **first** computer, run this command. Replace `alex` with your username on the second computer and `192.168.1.20` with that computer's address:
 
 ```sh
 scp ~/.rust-ptt-key alex@192.168.1.20:~/.rust-ptt-key
 ```
 
-This needs SSH turned on for the second computer. If it doesn't work, copy the file with a USB drive. In most Linux file managers, **Ctrl+H** shows hidden files. Save the file in your home folder on the second computer and keep the name `.rust-ptt-key`.
+This needs SSH turned on for the second computer. If it doesn't work, copy the key file with a USB drive. In most Linux file managers, **Ctrl+H** shows hidden files. Save the file in the second computer's home folder and keep the name `.rust-ptt-key`.
 
-Keep the key private. Don't email it or upload it anywhere.
+Keep the key private. Don't email it, upload it, or paste it into a public issue or chat.
 
 ## Step 6: Start the program
 
@@ -98,6 +115,16 @@ cargo run -- 0.0.0.0:7000 192.168.1.10:7000 --voice
 ```
 
 You're connected when both screens show `secure session established`.
+
+### Network address rules
+
+- 0.0.0.0 is a local bind address only. Never use it as the peer address.
+- Each peer address must be the other computer's real LAN address.
+- The peer port must match the other computer's local port.
+- A successful ping tests ICMP only; it does not prove that UDP is allowed.
+- Allow inbound UDP on the selected port in both computers' firewalls.
+- If you see no secure session, verify the key, addresses, ports, and firewall rules on both sides before retrying with /press.
+
 
 ## Step 7: Talk
 

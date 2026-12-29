@@ -49,6 +49,8 @@ fn package_contains_only_binary_and_docs() {
         "README.md",
         "docs/DEPLOYMENT.md",
         "scripts/package.sh",
+        "LICENSE",
+        "CHANGELOG.md",
     ] {
         fs::copy(root.join(file), scratch.join(file)).unwrap();
     }
@@ -107,7 +109,16 @@ fn package_contains_only_binary_and_docs() {
         .map(|line| line.strip_prefix(&format!("{name}/")).unwrap())
         .collect();
     files.sort_unstable();
-    assert_eq!(files, ["DEPLOYMENT.md", "README.md", "rust-ptt"]);
+    assert_eq!(
+        files,
+        [
+            "CHANGELOG.md",
+            "DEPLOYMENT.md",
+            "LICENSE",
+            "README.md",
+            "rust-ptt"
+        ]
+    );
 
     sh(&format!("tar -xzf {archive}"));
     let version = sh(&format!("./{name}/rust-ptt --version"));

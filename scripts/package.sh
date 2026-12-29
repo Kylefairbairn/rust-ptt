@@ -30,7 +30,7 @@ binary=rust-ptt
 case "$target" in *windows*) binary=rust-ptt.exe ;; esac
 cp "$target_dir/$target/release/$binary" "$staging/$name/$binary"
 chmod 755 "$staging/$name/$binary"
-cp README.md docs/DEPLOYMENT.md "$staging/$name/"
+cp README.md LICENSE CHANGELOG.md docs/DEPLOYMENT.md "$staging/$name/"
 
 tar -czf "$out_dir/$name.tar.gz" -C "$staging" "$name"
 

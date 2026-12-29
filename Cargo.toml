@@ -4,9 +4,11 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.98"
 description = "Push-to-talk voice between two peers over encrypted UDP"
+license = "MIT"
 readme = "README.md"
+repository = "https://github.com/Kylefairbairn/rust-ptt"
 publish = false
-include = ["/src", "/tests", "/docs", "/scripts", "/README.md"]
+include = ["/src", "/tests", "/docs", "/scripts", "/README.md", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md"]
 
 [dependencies]
 opus1 = "0.3"
