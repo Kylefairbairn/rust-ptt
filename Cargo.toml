@@ -1,0 +1,22 @@
+[package]
+name = "rust-ptt"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+description = "Push-to-talk voice between two peers over encrypted UDP"
+readme = "README.md"
+publish = false
+include = ["/src", "/tests", "/docs", "/scripts", "/README.md"]
+
+[dependencies]
+opus1 = "0.3"
+snow = { version = "0.10", default-features = false, features = ["std", "use-chacha20poly1305", "use-blake2", "use-curve25519", "use-getrandom"] }
+tokio = { version = "1", features = ["macros", "net", "signal", "io-std", "io-util", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+pulseaudio = "0.3"
+
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+cpal = "0.18"
